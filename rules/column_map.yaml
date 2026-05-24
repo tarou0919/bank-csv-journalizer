@@ -1,0 +1,76 @@
+# ==========================================================
+# 列マッピング設定 (column_map.yaml)
+# ----------------------------------------------------------
+# 銀行・クレカごとにCSVの列名や構成が異なります。
+# 各社のCSVの「実際の列名」を、ツール内部の標準項目に
+# 対応づけます。新しい金融機関は、ここに1ブロック足すだけ
+# で対応できます。
+#
+# 標準項目:
+#   date     : 取引日 (必須)
+#   desc     : 摘要・取引内容 (必須)
+#   withdraw : 出金額 (支出)
+#   deposit  : 入金額 (収入)
+#   balance  : 残高 (任意)
+#
+# amount_mode:
+#   split   = 出金列と入金列が分かれている (銀行に多い)
+#   single  = 1列に金額があり、符号や正負で入出金を表す (カードに多い)
+# ==========================================================
+
+formats:
+  # ---- 楽天銀行 ----
+  rakuten_bank:
+    display_name: "楽天銀行"
+    encoding: "shift_jis"
+    amount_mode: "split"
+    columns:
+      date: "取引日"
+      desc: "入出金先内容"
+      withdraw: "出金金額(円)"
+      deposit: "入金金額(円)"
+      balance: "残高(円)"
+
+  # ---- 楽天カード ----
+  rakuten_card:
+    display_name: "楽天カード"
+    encoding: "shift_jis"
+    amount_mode: "single"
+    columns:
+      date: "利用日"
+      desc: "利用店名・商品名"
+      amount: "利用金額"   # 利用額(プラス値=支出)
+
+  # ---- 三井住友カード ----
+  smbc_card:
+    display_name: "三井住友カード"
+    encoding: "shift_jis"
+    amount_mode: "single"
+    columns:
+      date: "ご利用日"
+      desc: "ご利用先など"
+      amount: "ご利用金額"
+
+  # ---- 三菱UFJ銀行 ----
+  mufg_bank:
+    display_name: "三菱UFJ銀行"
+    encoding: "shift_jis"
+    amount_mode: "split"
+    columns:
+      date: "日付"
+      desc: "摘要"
+      withdraw: "支払い金額"
+      deposit: "預かり金額"
+      balance: "差引残高"
+
+  # ---- 汎用 (UTF-8・標準的な列名) ----
+  generic:
+    display_name: "汎用フォーマット"
+    encoding: "utf-8"
+    amount_mode: "split"
+    columns:
+      date: "日付"
+      desc: "摘要"
+      withdraw: "出金"
+      deposit: "入金"
+      balance: "残高"
