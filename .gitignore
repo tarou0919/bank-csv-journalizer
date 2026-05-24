@@ -1,0 +1,12 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# 出力ファイル(個人の明細データを誤ってコミットしないため)
+output/*.csv
+
+# OS
+.DS_Store
+Thumbs.db
